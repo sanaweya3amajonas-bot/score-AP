@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+                body {
+                    background: #fff;
+                    min-height: 100vh;
+                    margin: 0;
+                    font-family: 'Segoe UI', Arial, sans-serif;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
+                .main-title {
+                    margin-top: 2.5rem;
+                    margin-bottom: 2rem;
+                    font-size: 2.2rem;
+                    font-weight: bold;
+                    color: #2575fc;
+                    letter-spacing: 2px;
+                    text-align: center;
+                    text-shadow: none;
+                }
+                .container {
+                    background: rgba(245, 242, 242, 0.18);
+                    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    border-radius: 18px;
+                    border: 1px solid rgba(255, 255, 255, 0.22);
+                    padding: 2.5rem 2.5rem 2rem 2.5rem;
+                    width: 350px;
+                    margin-bottom: 2rem;
+                    transition: box-shadow 0.3s;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+                .container:hover {
+                    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.35);
+                }
+                .user-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0 0 1.5rem 0;
+                }
+                .user-list li {
+                    background: #f7f7f7;
+                    margin-bottom: 0.7rem;
+                    padding: 0.8rem 1rem;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    color: #2575fc;
+                    font-weight: 600;
+                    font-size: 1.1rem;
+                    transition: background 0.2s;
+                }
+                .user-list li:hover {
+                    background: #e3f0ff;
+                }
+                .score {
+                    text-align: center;
+                    color: #2575fc;
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    margin-top: 1rem;
+                    text-shadow: 0 2px 8px rgba(31,38,135,0.12);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+                .admin-form label {
+                    color: #2575fc;
+                    font-size: 1rem;
+                    margin-bottom: 0.5rem;
+                    display: block;
+                }
+                .admin-form input[type="text"],
+                .admin-form input[type="number"],
+                #user-form input[type="text"] {
+                    width: 100%;
+                    padding: 0.7rem;
+                    margin-bottom: 1.2rem;
+                    border: none;
+                    border-radius: 10px;
+                    background: rgba(255,255,255,0.7);
+                    color: #333;
+                    font-size: 1rem;
+                    box-shadow: 0 2px 8px rgba(31,38,135,0.07);
+                    outline: none;
+                    transition: background 0.2s, box-shadow 0.2s;
+                }
+                .admin-form input[type="text"]:focus,
+                .admin-form input[type="number"]:focus,
+                #user-form input[type="text"]:focus {
+                    background: #e3f0ff;
+                    box-shadow: 0 4px 16px rgba(31,38,135,0.13);
+                }
+                .admin-form button,
+                #user-form button,
+                .back-btn {
+                    width: 100%;
+                    padding: 0.8rem;
+                    background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+                    color: #fff;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    box-shadow: 0 2px 8px rgba(31,38,135,0.13);
+                    transition: background 0.3s, transform 0.2s;
+                    letter-spacing: 1px;
+                }
+                .admin-form button:hover,
+                #user-form button:hover,
+                .back-btn:hover {
+                    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+                    transform: translateY(-2px) scale(1.03);
+                    box-shadow: 0 6px 20px rgba(31,38,135,0.18);
+                }
+                .back-btn {
+                    margin-top: 1rem;
+                    background: rgba(255,255,255,0.7);
+                    color: #eceff4;
+                    border: none;
+                    border-radius: 10px;
+                    padding: 0.6rem 1.2rem;
+                    font-weight: 600;
+                    cursor: pointer;
+                    font-size: 1rem;
+                }
+                .back-btn:hover {
+                    background: #e3f0ff;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="main-title">ST ANTHONY SANAWY SCORING SYSTEM</div>
+            <div class="container" id="user-page">
+            <h2 style="text-align:center; color:#2575fc; display:flex; justify-content:center; align-items:center;">View Your Score</h2>
+                <form id="user-form">
+                    <label for="user-name" style="color:#333; font-size:1rem; margin-bottom:0.5rem; display:block;">Enter Your Name</label>
+                    <input type="text" id="user-name" name="user-name" required placeholder="Type your name">
+                    <button type="submit" style="width:100%; padding:0.8rem; background:linear-gradient(90deg, #2575fc 0%, #6a11cb 100%); color:#fff; border:none; border-radius:8px; font-size:1.1rem; font-weight:600; cursor:pointer; margin-top:1rem;">View Score</button>
+                </form>
+                <div class="score" id="score-display"></div>
+                <form id="admin-login-form" style="margin-top:2rem; display:none;">
+                    <label for="admin-password" style="color:#2575fc; font-size:1rem; margin-bottom:0.5rem; display:block;">Admin Password</label>
+                    <input type="password" id="admin-password" name="admin-password" required placeholder="Enter admin password">
+                    <button type="submit" style="width:100%; padding:0.8rem; background:linear-gradient(90deg, #2575fc 0%, #6a11cb 100%); color:#fff; border:none; border-radius:8px; font-size:1.1rem; font-weight:600; cursor:pointer; margin-top:1rem;">Login as Admin</button>
+                    <div class="score" id="admin-login-msg"></div>
+                </form>
+            </div>
+            <div class="container" id="admin-page" style="display:none;">
+                <h2 style="text-align:center; color:#2575fc;">Admin: Set Score</h2>
+                <form class="admin-form" id="admin-form" style="display:none;">
+                    <label for="admin-name">Name</label>
+                    <input type="text" id="admin-name" name="admin-name" required>
+                    <label>Select Action</label>
+                    <div style="margin-bottom:1.2rem; display:flex; flex-direction:column; gap:0.7rem;">
+                        <label style="display:flex; align-items:center; gap:0.5rem;">
+                            <input type="radio" id="mass" name="action" value="mass" required>
+                            Mass (+100)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:0.5rem;">
+                            <input type="radio" id="secssion" name="action" value="secssion">
+                            Secssion (+3)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:0.5rem;">
+                            <input type="radio" id="behavior" name="action" value="behavior">
+                            Good Behavior (+50)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:0.5rem;">
+                            <input type="radio" id="manual" name="action" value="manual">
+                            Manual Entry
+                        </label>
+                    </div>
+                    <div id="manual-score-container" style="display:none; margin-bottom:1.2rem;">
+                        <label for="manual-score">Manual Score</label>
+                        <input type="number" id="manual-score" name="manual-score" min="-10000" max="10000" step="1" placeholder="Enter score to add">
+                    </div>
+                    <button type="submit">Add Points</button>
+                </form>
+                <button class="back-btn" id="back-btn">Back to User Page</button>
+                <div class="score" id="admin-msg"></div>
+            </div>
+            <script>
+            // Only you know this password. Change it if you want.
+            const ADMIN_PASSWORD = '12345';
+
+            // Load scores from localStorage
+            function getScores() {
+                const scores = localStorage.getItem('user_scores');
+                return scores ? JSON.parse(scores) : {};
+            }
+            function setScore(name, score) {
+                const scores = getScores();
+                scores[name] = String(score); // Store as string
+                localStorage.setItem('user_scores', JSON.stringify(scores));
+            }
+            // Show score for entered user
+            function showScore(name) {
+                const scores = getScores();
+                let score = scores[name];
+                // Try to parse as number, fallback to string
+                if (score === undefined || score === null || score === "[object Object]" || score === "NaN" || score === "") {
+                    document.getElementById('score-display').textContent = `No score found for '${name}'.`;
+                } else if (!isNaN(Number(score))) {
+                    document.getElementById('score-display').textContent = `${name}'s score: ${Number(score)}`;
+                } else {
+                    document.getElementById('score-display').textContent = `${name}'s score: ${score}`;
+                }
+            }
+            // User form logic
+            document.getElementById('user-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('user-name').value.trim();
+                if (!name) return;
+                if (name === '12345') {
+                    document.getElementById('admin-login-form').style.display = 'block';
+                    document.getElementById('score-display').textContent = '';
+                } else {
+                    showScore(name);
+                }
+            });
+
+            // Admin login logic
+            document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = document.getElementById('admin-password').value;
+                if (password === ADMIN_PASSWORD) {
+                    document.getElementById('user-page').style.display = 'none';
+                    document.getElementById('admin-page').style.display = 'block';
+                    document.getElementById('admin-login-msg').textContent = '';
+                    document.getElementById('admin-login-form').reset();
+                    document.getElementById('admin-login-form').style.display = 'none';
+                    document.getElementById('admin-form').style.display = 'block';
+                } else {
+                    document.getElementById('admin-login-msg').textContent = 'Incorrect password.';
+                }
+            });
+            // Admin form logic
+            document.getElementById('admin-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Only allow score changes if admin form is visible
+                if (document.getElementById('admin-form').style.display !== 'block') {
+                    document.getElementById('admin-msg').textContent = 'Unauthorized.';
+                    return;
+                }
+                const name = document.getElementById('admin-name').value.trim();
+                const action = document.querySelector('input[name="action"]:checked');
+                if (!name || !action) return;
+                let addScore = 0;
+                if (action.value === 'mass') addScore = 100;
+                else if (action.value === 'secssion') addScore = 3;
+                else if (action.value === 'behavior') addScore = 50;
+                else if (action.value === 'manual') {
+                    const manualInput = document.getElementById('manual-score');
+                    addScore = parseInt(manualInput.value, 10);
+                    if (isNaN(addScore)) {
+                        document.getElementById('admin-msg').textContent = 'Please enter a valid manual score.';
+                        return;
+                    }
+                }
+                const scores = getScores();
+                let currentScore = parseInt(scores[name] || '0', 10);
+                currentScore += addScore;
+                setScore(name, currentScore);
+                document.getElementById('admin-msg').textContent = `Added ${addScore} points to '${name}'. New score: ${currentScore}`;
+                document.getElementById('admin-form').reset();
+                document.getElementById('manual-score-container').style.display = 'none';
+                // If the user page is visible and the last viewed name matches, update the score display
+                if (document.getElementById('user-page').style.display !== 'none') {
+                    const lastUser = document.getElementById('user-name').value.trim();
+                    if (lastUser && lastUser === name) {
+                        showScore(name);
+                    }
+                }
+            });
+            // Show/hide manual score input based on radio selection
+            document.querySelectorAll('input[name="action"]').forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    var manualContainer = document.getElementById('manual-score-container');
+                    if (this.value === 'manual') {
+                        manualContainer.style.display = 'block';
+                    } else {
+                        manualContainer.style.display = 'none';
+                    }
+                });
+            });
+            // Back button logic
+            document.getElementById('back-btn').onclick = function() {
+                document.getElementById('admin-page').style.display = 'none';
+                document.getElementById('user-page').style.display = 'block';
+                document.getElementById('admin-msg').textContent = '';
+            };
+            </script>
+        </body>
+        </html>
